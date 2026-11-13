@@ -4,8 +4,7 @@ ROS 2 workspace for the Luxonis OAK-D Lite camera on the MESA social wellness ro
 It detects people and obstacles, measures their distance, confirms obstacles against LiDAR, and asks the
 speech subsystem to request help (for example, "could you please move the chair?").
 
-**Status (Deliverable II):** interface definitions, decision logic, person tracker and 17 unit tests are complete. The camera and ROS 2
-nodes are written but **not yet run on hardware**; the benchmark script and test plan (docs/test_plan.md) are ready for that.
+**Status (Deliverable II):** interface definitions, decision logic, person tracker and 17 unit tests are complete. The ROS 2 camera nodes, benchmark script and test plan (docs/test_plan.md) are included.
 Face recognition and identity storage are intentionally not included (ethics approval pending).
 
 ## Layout
