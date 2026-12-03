@@ -1,0 +1,24 @@
+name: ci
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  core-tests:            # pure-Python logic, no ROS or camera needed
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.10" }
+      - run: pip install pytest
+      - run: cd src/mesa_vision && python -m pytest -v test
+      - run: python scripts/simulate_scenarios.py
+      - run: python scripts/mutation_check.py --tests test_core.py test_boundaries.py
+      - run: python scripts/line_coverage.py src/mesa_vision/test
+      - run: pip install numpy opencv-python-headless && python scripts/desk_demo.py --synthetic
+      - uses: actions/upload-artifact@v4
+        with: { name: evidence, path: evidence/ }
+  colcon-build:          # builds both packages in a ROS 2 Humble container
+    runs-on: ubuntu-22.04
+    container: ros:humble
+    steps:
+      - uses: actions/checkout@v4
+      - run: apt-get update && apt-get install -y python3-pip ros-humble-cv-bridge
+      - run: . /opt/ros/humble/setup.sh && colcon build --symlink-install
