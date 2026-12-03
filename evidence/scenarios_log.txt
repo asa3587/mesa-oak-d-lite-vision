@@ -1,0 +1,9 @@
+S1 PASS  Chair 1.0 m ahead, LiDAR at 1.05 m; checked at t = 0, 5, 21, 42, 63 s  ->  requests at t=[0, 21]
+S2 PASS  Camera sees a chair at 1.0 m but LiDAR only returns a wall at 3.0 m (false detection)  ->  none/monitor/False
+S3 PASS  Person 1.2 m ahead, LiDAR agrees  ->  yield/False
+S4 PASS  Chair 1.0 m away at 60 deg to the left  ->  monitor
+S5 PASS  Dining table 1.2 m ahead  ->  replan/False
+S6 PASS  Chair at 1.0 m; LiDAR noise 2 cm, 30 % beam dropout; 200 trials  ->  100.0 % confirmed
+S7 PASS  Stereo depth error model at 1, 2, 3, 4 m (f*B = 32.4 px*m, dd = 0.25 px)  ->  1 m: 0.008 m; 2 m: 0.031 m; 3 m: 0.069 m; 4 m: 0.123 m
+S8 PASS  Two people walk towards and past each other (1 m/s closing speed) for 1.2 s at 10 Hz  ->  2 tracks; IDs [1] / [2]
+S9 PASS  Person leaves the view (12 empty frames, max_misses = 10)  ->  0 tracks

@@ -1,0 +1,93 @@
+[
+  {
+    "id": "S1",
+    "requirement": "R-OBS-02, R-SPK-01",
+    "description": "Chair 1.0 m ahead, LiDAR at 1.05 m; checked at t = 0, 5, 21, 42, 63 s",
+    "expected": "requests at t=0 and t=21 only",
+    "got": "requests at t=[0, 21]",
+    "passed": true
+  },
+  {
+    "id": "S2",
+    "requirement": "R-OBS-03",
+    "description": "Camera sees a chair at 1.0 m but LiDAR only returns a wall at 3.0 m (false detection)",
+    "expected": "unconfirmed, action monitor, silent",
+    "got": "none/monitor/False",
+    "passed": true
+  },
+  {
+    "id": "S3",
+    "requirement": "R-PER-02",
+    "description": "Person 1.2 m ahead, LiDAR agrees",
+    "expected": "yield, silent",
+    "got": "yield/False",
+    "passed": true
+  },
+  {
+    "id": "S4",
+    "requirement": "R-OBS-04",
+    "description": "Chair 1.0 m away at 60 deg to the left",
+    "expected": "monitor (outside corridor)",
+    "got": "monitor",
+    "passed": true
+  },
+  {
+    "id": "S5",
+    "requirement": "R-OBS-05",
+    "description": "Dining table 1.2 m ahead",
+    "expected": "replan, no spoken request",
+    "got": "replan/False",
+    "passed": true
+  },
+  {
+    "id": "S6",
+    "requirement": "R-OBS-02",
+    "description": "Chair at 1.0 m; LiDAR noise 2 cm, 30 % beam dropout; 200 trials",
+    "expected": ">= 95 % confirmed",
+    "got": "100.0 % confirmed",
+    "passed": true,
+    "rate": 1.0
+  },
+  {
+    "id": "S7",
+    "requirement": "R-DEP-01",
+    "description": "Stereo depth error model at 1, 2, 3, 4 m (f*B = 32.4 px*m, dd = 0.25 px)",
+    "expected": "error <= 0.5 m tolerance up to 3 m",
+    "got": "1 m: 0.008 m; 2 m: 0.031 m; 3 m: 0.069 m; 4 m: 0.123 m",
+    "passed": true,
+    "table": [
+      {
+        "z_m": 1.0,
+        "err_m": 0.0077
+      },
+      {
+        "z_m": 2.0,
+        "err_m": 0.0309
+      },
+      {
+        "z_m": 3.0,
+        "err_m": 0.0694
+      },
+      {
+        "z_m": 4.0,
+        "err_m": 0.1235
+      }
+    ]
+  },
+  {
+    "id": "S8",
+    "requirement": "R-TRK-01",
+    "description": "Two people walk towards and past each other (1 m/s closing speed) for 1.2 s at 10 Hz",
+    "expected": "two tracks, each keeps its own ID through the crossing",
+    "got": "2 tracks; IDs [1] / [2]",
+    "passed": true
+  },
+  {
+    "id": "S9",
+    "requirement": "R-TRK-02",
+    "description": "Person leaves the view (12 empty frames, max_misses = 10)",
+    "expected": "no tracks left",
+    "got": "0 tracks",
+    "passed": true
+  }
+]

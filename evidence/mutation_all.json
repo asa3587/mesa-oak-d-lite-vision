@@ -1,0 +1,166 @@
+{
+  "tests": [
+    "test_core.py",
+    "test_boundaries.py"
+  ],
+  "killed": 26,
+  "total": 26,
+  "mutants": [
+    {
+      "id": "M01",
+      "where": "bearing_from_xz",
+      "change": "sign of bearing flipped",
+      "killed": true
+    },
+    {
+      "id": "M02",
+      "where": "distance_from_xyz",
+      "change": "height ignored in 3-D distance",
+      "killed": true
+    },
+    {
+      "id": "M03",
+      "where": "lidar_range_at",
+      "change": "range validity check disabled",
+      "killed": true
+    },
+    {
+      "id": "M04",
+      "where": "lidar_range_at",
+      "change": "largest range returned instead of smallest",
+      "killed": true
+    },
+    {
+      "id": "M05",
+      "where": "lidar_range_at",
+      "change": "infinite ranges accepted",
+      "killed": true
+    },
+    {
+      "id": "M06",
+      "where": "lidar_range_at",
+      "change": "zero increment not guarded",
+      "killed": true
+    },
+    {
+      "id": "M07",
+      "where": "is_confirmed",
+      "change": "absolute value dropped",
+      "killed": true
+    },
+    {
+      "id": "M08",
+      "where": "is_confirmed",
+      "change": "tolerance boundary exclusive",
+      "killed": true
+    },
+    {
+      "id": "M09",
+      "where": "decide",
+      "change": "or -> and in trust rule",
+      "killed": true
+    },
+    {
+      "id": "M10",
+      "where": "decide",
+      "change": "corridor ignores right-hand side",
+      "killed": true
+    },
+    {
+      "id": "M11",
+      "where": "decide",
+      "change": "corridor boundary exclusive",
+      "killed": true
+    },
+    {
+      "id": "M12",
+      "where": "decide",
+      "change": "blocking-distance boundary exclusive",
+      "killed": true
+    },
+    {
+      "id": "M13",
+      "where": "decide",
+      "change": "persons never yield",
+      "killed": true
+    },
+    {
+      "id": "M14",
+      "where": "decide",
+      "change": "movable test inverted",
+      "killed": true
+    },
+    {
+      "id": "M15",
+      "where": "decide",
+      "change": "monitor rule weakened (or -> and)",
+      "killed": true
+    },
+    {
+      "id": "M16",
+      "where": "request_text",
+      "change": "plant name not made readable",
+      "killed": true
+    },
+    {
+      "id": "M17",
+      "where": "AskManager.should_ask",
+      "change": "one extra request allowed",
+      "killed": true
+    },
+    {
+      "id": "M18",
+      "where": "AskManager.should_ask",
+      "change": "timeout boundary inclusive",
+      "killed": true
+    },
+    {
+      "id": "M19",
+      "where": "AskManager.should_ask",
+      "change": "last-ask time not updated",
+      "killed": true
+    },
+    {
+      "id": "M20",
+      "where": "Tracker.update",
+      "change": "gate boundary exclusive",
+      "killed": true
+    },
+    {
+      "id": "M21",
+      "where": "Tracker.update",
+      "change": "association not nearest-first",
+      "killed": true
+    },
+    {
+      "id": "M22",
+      "where": "Tracker.update",
+      "change": "track dropped one frame early",
+      "killed": true
+    },
+    {
+      "id": "M23",
+      "where": "Tracker.update",
+      "change": "confirmation needs one extra hit",
+      "killed": true
+    },
+    {
+      "id": "M24",
+      "where": "Tracker.update",
+      "change": "speed smoothing broken",
+      "killed": true
+    },
+    {
+      "id": "M25",
+      "where": "Tracker.update",
+      "change": "miss counter not reset on a match",
+      "killed": true
+    },
+    {
+      "id": "M26",
+      "where": "Tracker.update",
+      "change": "zero time step allowed (division by zero)",
+      "killed": true
+    }
+  ]
+}

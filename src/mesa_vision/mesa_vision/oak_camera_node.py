@@ -1,7 +1,7 @@
 """ROS 2 node: Luxonis OAK-D Lite -> RGB image, depth image and spatial detections.
 
-Written against the DepthAI v2 Python API (depthai>=2.24,<3).
-See docs/test_plan.md, tests T1-T4.
+Written against the DepthAI v2 Python API (depthai>=2.24,<3). NOT yet tested on hardware
+(camera not yet connected at Deliverable II); see docs/test_plan.md, tests T1-T4.
 """
 import math
 
